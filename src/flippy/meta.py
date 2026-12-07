@@ -2,14 +2,12 @@
 JSON metadata output for flippy, matching the C flippy JSON format.
 """
 
-import json
 from datetime import datetime
 
+from flippy import __version__
 
-def ppm_meta_json(parser, file_path, file_size, exit_code=0,
-                  silence_warnings=False, silence_notices=False):
-    from cli import VERSION as __version__
 
+def ppm_meta_json(parser, file_path, file_size, exit_code=0):
     ts = parser.timestamp
     if isinstance(ts, datetime):
         ts = int(ts.timestamp())
@@ -55,16 +53,13 @@ def ppm_meta_json(parser, file_path, file_size, exit_code=0,
             "framerate": parser.framerate,
         },
         "signature": {
-            "valid": getattr(parser, "signature_valid", None),
+            "valid": parser.signature_valid,
         },
         "exit_code": exit_code,
     }
 
 
-def kwz_meta_json(parser, file_path, file_size, exit_code=0,
-                  silence_warnings=False, silence_notices=False):
-    from cli import VERSION as __version__
-
+def kwz_meta_json(parser, file_path, file_size, exit_code=0):
     sizes = parser.track_sizes
 
     result = {
@@ -98,7 +93,7 @@ def kwz_meta_json(parser, file_path, file_size, exit_code=0,
         },
         "sound": {},
         "signature": {
-            "valid": getattr(parser, "signature_valid", None),
+            "valid": parser.signature_valid,
         },
         "exit_code": exit_code,
     }

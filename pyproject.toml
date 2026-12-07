@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flippy-cli"
+dynamic = ["version"]
+description = "Command-line tool for Nintendo Flipnote Studio animations (.ppm and .kwz)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Meemo" }]
+requires-python = ">=3.9"
+dependencies = ["flipnote>=0.3.0", "numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+
+[project.urls]
+Homepage = "https://github.com/meemo/flippy"
+"Bug Tracker" = "https://github.com/meemo/flippy/issues"
+
+[project.scripts]
+flippy = "flippy.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["flippy"]
+
+[tool.setuptools.dynamic]
+version = { attr = "flippy.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
